@@ -1,0 +1,10 @@
+{
+  "retention_days": 365,
+  "recent_days": 30,
+  "ai_daily_calls": 8,
+  "ai_batch_size": 10,
+  "ai_model": "",
+  "additional_feeds": [],
+  "disabled_ids": [],
+  "notifications_enabled": true
+}
