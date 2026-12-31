@@ -4,7 +4,248 @@
   "ai_daily_calls": 48,
   "ai_batch_size": 20,
   "ai_model": "",
-  "additional_feeds": [],
+  "additional_feeds": [
+    {
+      "id": "ML-v22-bamada",
+      "country": "ML",
+      "name": "Bamada",
+      "type": "rss",
+      "url": "https://bamada.net/feed",
+      "home": "https://bamada.net/"
+    },
+    {
+      "id": "ML-v22-mali24",
+      "country": "ML",
+      "name": "Mali24",
+      "type": "rss",
+      "url": "https://mali24.info/feed",
+      "home": "https://mali24.info/"
+    },
+    {
+      "id": "ML-v22-infomatin",
+      "country": "ML",
+      "name": "Info-Matin",
+      "type": "rss",
+      "url": "https://info-matin.ml/feed",
+      "home": "https://info-matin.ml/"
+    },
+    {
+      "id": "ML-v22-globalvoices",
+      "country": "ML",
+      "name": "Global Voices",
+      "type": "rss",
+      "url": "https://fr.globalvoices.org/category/world/sub-saharan-africa/mali/feed/",
+      "home": "https://fr.globalvoices.org/"
+    },
+    {
+      "id": "ML-v22-conversation",
+      "country": "ML",
+      "name": "The Conversation",
+      "type": "rss",
+      "url": "https://theconversation.com/topics/mali-23479/articles.atom",
+      "home": "https://theconversation.com/"
+    },
+    {
+      "id": "ML-v22-fews",
+      "country": "ML",
+      "name": "FEWS NET",
+      "type": "rss",
+      "url": "https://fews.net/fr/taxonomy/term/525/feed",
+      "home": "https://fews.net/feeds"
+    },
+    {
+      "id": "ML-v22-courrier",
+      "country": "ML",
+      "name": "Courrier international",
+      "type": "rss",
+      "url": "https://www.courrierinternational.com/feed/rubrique/mali/rss.xml",
+      "home": "https://www.courrierinternational.com/"
+    },
+    {
+      "id": "ML-v22-ledevoir",
+      "country": "ML",
+      "name": "Le Devoir",
+      "type": "rss",
+      "url": "https://www.ledevoir.com/rss/mot-cle/mali-pays.xml",
+      "home": "https://www.ledevoir.com/"
+    },
+    {
+      "id": "ML-v22-diplomatique",
+      "country": "ML",
+      "name": "Le Monde diplomatique",
+      "type": "rss",
+      "url": "https://www.monde-diplomatique.fr/spip.php?page=backend&id_mot=410",
+      "home": "https://www.monde-diplomatique.fr/"
+    },
+    {
+      "id": "BF-v22-lepays",
+      "country": "BF",
+      "name": "Le Pays",
+      "type": "rss",
+      "url": "https://lepays.bf/feed/",
+      "home": "https://lepays.bf/"
+    },
+    {
+      "id": "BF-v22-sidwaya",
+      "country": "BF",
+      "name": "Sidwaya",
+      "type": "rss",
+      "url": "https://www.sidwaya.info/feed/",
+      "home": "https://www.sidwaya.info/"
+    },
+    {
+      "id": "BF-v22-express",
+      "country": "BF",
+      "name": "L’Express du Faso",
+      "type": "rss",
+      "url": "https://www.lexpressdufaso-bf.com/feed/",
+      "home": "https://www.lexpressdufaso-bf.com/"
+    },
+    {
+      "id": "BF-v22-affaires",
+      "country": "BF",
+      "name": "Les Affaires",
+      "type": "rss",
+      "url": "https://lesaffairesbf.com/feed/atom",
+      "home": "https://lesaffairesbf.com/"
+    },
+    {
+      "id": "BF-v22-b24econ",
+      "country": "BF",
+      "name": "Burkina24",
+      "type": "rss",
+      "url": "https://burkina24.com/category/actualite/economie/feed/",
+      "home": "https://burkina24.com/"
+    },
+    {
+      "id": "BF-v22-b24edu",
+      "country": "BF",
+      "name": "Burkina24",
+      "type": "rss",
+      "url": "https://burkina24.com/category/actualite/education/feed/",
+      "home": "https://burkina24.com/"
+    },
+    {
+      "id": "BF-v22-b24health",
+      "country": "BF",
+      "name": "Burkina24",
+      "type": "rss",
+      "url": "https://burkina24.com/category/actualite/societe/sante/feed/",
+      "home": "https://burkina24.com/"
+    },
+    {
+      "id": "BF-v22-jdfbusiness",
+      "country": "BF",
+      "name": "Journal du Faso",
+      "type": "rss",
+      "url": "https://journaldufaso.com/category/eco-et-business/feed/",
+      "home": "https://journaldufaso.com/"
+    },
+    {
+      "id": "BF-v22-lefasoecon",
+      "country": "BF",
+      "name": "LeFaso",
+      "type": "rss",
+      "url": "https://lefaso.net/spip.php?page=backend&id_rubrique=3",
+      "home": "https://lefaso.net/"
+    },
+    {
+      "id": "BF-v22-lefasoenv",
+      "country": "BF",
+      "name": "LeFaso",
+      "type": "rss",
+      "url": "https://lefaso.net/spip.php?page=backend&id_rubrique=216",
+      "home": "https://lefaso.net/"
+    },
+    {
+      "id": "BF-v22-conversation",
+      "country": "BF",
+      "name": "The Conversation",
+      "type": "rss",
+      "url": "https://theconversation.com/topics/burkina-faso-24087/articles.atom",
+      "home": "https://theconversation.com/"
+    },
+    {
+      "id": "BF-v22-goethe",
+      "country": "BF",
+      "name": "Goethe-Institut",
+      "type": "rss",
+      "url": "https://www.goethe.de/ins/bf/fr/rss/ver.rss",
+      "home": "https://www.goethe.de/ins/bf/fr/"
+    },
+    {
+      "id": "BF-v22-fews",
+      "country": "BF",
+      "name": "FEWS NET",
+      "type": "rss",
+      "url": "https://fews.net/fr/taxonomy/term/520/feed",
+      "home": "https://fews.net/feeds"
+    },
+    {
+      "id": "ML-v23-euronews",
+      "country": "ML",
+      "name": "Euronews",
+      "type": "rss",
+      "url": "https://www.euronews.com/rss?level=tag&name=mali",
+      "home": "https://www.euronews.com/"
+    },
+    {
+      "id": "BF-v23-euronews",
+      "country": "BF",
+      "name": "Euronews",
+      "type": "rss",
+      "url": "https://fr.euronews.com/rss?level=tag&name=burkina-faso",
+      "home": "https://fr.euronews.com/"
+    },
+    {
+      "id": "ML-v23-lemonde",
+      "country": "ML",
+      "name": "Le Monde",
+      "type": "rss",
+      "url": "https://www.lemonde.fr/en/mali/rss_full.xml",
+      "home": "https://www.lemonde.fr/en/"
+    },
+    {
+      "id": "BF-v23-lemonde",
+      "country": "BF",
+      "name": "Le Monde",
+      "type": "rss",
+      "url": "https://www.lemonde.fr/burkina-faso/rss_full.xml",
+      "home": "https://www.lemonde.fr/"
+    },
+    {
+      "id": "ML-v23-guardian",
+      "country": "ML",
+      "name": "The Guardian",
+      "type": "rss",
+      "url": "https://www.theguardian.com/world/mali/rss",
+      "home": "https://www.theguardian.com/world/mali"
+    },
+    {
+      "id": "BF-v23-guardian",
+      "country": "BF",
+      "name": "The Guardian",
+      "type": "rss",
+      "url": "https://www.theguardian.com/world/burkina-faso/rss",
+      "home": "https://www.theguardian.com/world/burkina-faso"
+    },
+    {
+      "id": "BF-v23-courrier",
+      "country": "BF",
+      "name": "Courrier international",
+      "type": "rss",
+      "url": "https://www.courrierinternational.com/feed/rubrique/burkina-faso/rss.xml",
+      "home": "https://www.courrierinternational.com/"
+    },
+    {
+      "id": "BF-v23-ledevoir",
+      "country": "BF",
+      "name": "Le Devoir",
+      "type": "rss",
+      "url": "https://www.ledevoir.com/rss/mot-cle/burkina-faso-pays.xml",
+      "home": "https://www.ledevoir.com/"
+    }
+  ],
   "disabled_ids": [],
   "notifications_enabled": false
 }
