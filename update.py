@@ -1,6 +1,7 @@
 """MB-SIC: general public news, not a live incident or tactical tracking system."""
 import argparse, concurrent.futures, datetime as dt, hashlib, html, json, os, re, sys, time, unicodedata
 import urllib.request as ur
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, urlunsplit, urlencode
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -33,7 +34,14 @@ def read_json(p,default):
     return json.loads(p.read_text(encoding='utf-8'))
 def write(p,value):
     p.parent.mkdir(parents=True,exist_ok=True); tmp=p.with_suffix(p.suffix+'.tmp'); tmp.write_text(json.dumps(value,ensure_ascii=False,separators=(',',':')),encoding='utf-8'); tmp.replace(p)
-def clean(s,limit=500): return ' '.join(html.unescape(re.sub(r'<[^>]*>',' ',s or '')).split())[:limit]
+def clean(s,limit=500):
+    # Preserve letters split across inline formatting tags and normalize accents.
+    s=s or ''
+    s=re.sub(r'</?(?:br|p|div|li|hr)\b[^>]*>', ' ', s, flags=re.I)
+    s=re.sub(r'</?(?:span|b|i|em|strong|a|u|font|small|sup|sub)\b[^>]*>', '', s, flags=re.I)
+    s=html.unescape(re.sub(r'<[^>]*>', ' ', s))
+    s=unicodedata.normalize('NFC',s)
+    return ' '.join(s.split())[:limit]
 def safe_url(u):
     try:
         p=urlsplit(u or '')
@@ -122,8 +130,15 @@ def ai_batch(rows,key,model):
     if not isinstance(data,list):raise ValueError('invalid AI result')
     return {r['id']:clean(r['title_zh'],350) for r in data if isinstance(r,dict) and isinstance(r.get('id'),str) and isinstance(r.get('title_zh'),str) and r['title_zh'].strip()}
 
+def ai_error_label(e):
+    # Never include the exception body, URL, headers, API key, or headline text.
+    code=getattr(e,'code',None)
+    return type(e).__name__+(f' {code}' if isinstance(code,int) else '')
+
+
 def translate(rows,state,cfg,t):
     key=os.getenv('GEMINI_API_KEY',''); model=os.getenv('GEMINI_MODEL') or cfg.get('ai_model','')
+    # Local application budget uses UTC, retaining existing state compatibility.
     today=t.date().isoformat(); usage=state.get('ai_usage',{})
     if usage.get('day')!=today:usage={'day':today,'calls':0}
     state['ai_usage']=usage
@@ -131,14 +146,40 @@ def translate(rows,state,cfg,t):
     pending=[r for r in rows if not r.get('title_zh')]
     pending.sort(key=lambda r:(not r['official_advisory'],-date_of(r).timestamp()))
     if not pending:return '无待处理标题'
-    if usage['calls']>=min(50,max(0,int(cfg['ai_daily_calls']))):return '今日AI预算已用完'
-    batch=pending[:min(25,max(1,int(cfg['ai_batch_size'])))];usage['calls']+=1
-    try:
-        translations=ai_batch(batch,key,model)
-        for r in batch:
-            if r['id'] in translations:r['title_zh']=translations[r['id']];r['translation_status']='AI译文·待校对'
-        return f'本次翻译 {sum(bool(r.get("title_zh")) for r in batch)} 条'
-    except Exception as e:return 'AI不可用（保留原文）：'+type(e).__name__
+    cap=min(50,max(0,int(cfg['ai_daily_calls'])))
+    if usage['calls']>=cap:return '今日AI预算已用完'
+    retry_at=parse_date(usage.get('retry_at'))
+    if retry_at and t<retry_at:
+        return 'AI暂缓重试（保留原文）：'+usage.get('last_error','')
+    usage.pop('retry_at',None)
+    batch=pending[:min(25,max(1,int(cfg['ai_batch_size'])))]
+    for attempt in range(2):
+        usage['calls']+=1
+        try:
+            translations=ai_batch(batch,key,model)
+            for r in batch:
+                if r['id'] in translations:r['title_zh']=translations[r['id']];r['translation_status']='AI译文·待校对'
+            usage.pop('last_error',None)
+            return f'本次翻译 {sum(bool(r.get("title_zh")) for r in batch)} 条'
+        except Exception as e:
+            label=ai_error_label(e)
+            usage['last_error']=label
+            code=getattr(e,'code',None)
+            # Quota errors wait for a later scheduled run, not an immediate retry.
+            if code==429:
+                delay=1800
+                value=e.headers.get('Retry-After') if isinstance(e,HTTPError) and e.headers else None
+                if value:
+                    if value.strip().isdigit():delay=max(delay,min(86400,int(value)))
+                    else:
+                        retry_date=parse_date(value)
+                        if retry_date:delay=max(delay,min(86400,int((retry_date-t).total_seconds())))
+                usage['retry_at']=iso(t+dt.timedelta(seconds=delay))
+            transient=code in (500,502,503,504) or (isinstance(e,(URLError,TimeoutError)) and not isinstance(e,HTTPError))
+            if transient and attempt==0 and usage['calls']<cap:
+                time.sleep(5)
+                continue
+            return 'AI不可用（保留原文）：'+label
 
 def notify(topic,message):
     if not re.fullmatch(r'[A-Za-z0-9_-]{24,64}',topic):raise ValueError('topic must be a random 24–64 character name')
@@ -173,7 +214,7 @@ def run(root=ROOT,fetch=collect,clock=now):
     catalog=[dict(s,active=s in active,health=health.get(s['id'],{}) if s in active else {}) for s in rows]
     # Only a generic notification about public official notices, no incident details.
     new_advisories=[r for r in allrows if r['id'] not in oldids and r['official_advisory'] and r['published'] and date_of(r)>=t-dt.timedelta(hours=24)]
-    notice='未配置';topic=os.getenv('NTFY_TOPIC','')
+    notice='未配置' if cfg.get('notifications_enabled',True) else '已关闭';topic=os.getenv('NTFY_TOPIC','')
     if topic and cfg.get('notifications_enabled',True):
         try:
             if state.get('last_run') and new_advisories:notify(topic,f'发现 {len(new_advisories)} 条新的公开民事通告，请打开网站核对原文。');notice='已发送通告提醒'
